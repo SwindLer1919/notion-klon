@@ -5,7 +5,9 @@ description = "Notion klonu için FastAPI backend"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.165.2",
+    "pwdlib[argon2]>=0.4.2",
     "pydantic-settings>=2.16.4",
+    "pyjwt>=2.15.1",
     "sqlalchemy>=2.1.10",
 ]
 

@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api.routes import health
+from app.api.routes import auth, health
 from app.config import get_settings
 from app.database import init_db
 
@@ -21,3 +21,4 @@ app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
 # Tüm uç noktalar /api önekiyle sunulur; frontend'deki Vite proxy'si bu öneki kullanır.
 app.include_router(health.router, prefix="/api")
+app.include_router(auth.router, prefix="/api")

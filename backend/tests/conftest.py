@@ -3,6 +3,7 @@ import os
 # Testler gerçek notion.db dosyasına asla dokunmasın: uygulama import edilmeden
 # önce varsayılan veritabanını bellek içi SQLite yapıyoruz.
 os.environ["DATABASE_URL"] = "sqlite://"
+os.environ["SECRET_KEY"] = "testler-icin-en-az-otuz-iki-karakterlik-anahtar"
 
 from collections.abc import Callable, Iterator  # noqa: E402
 
@@ -83,6 +84,36 @@ def make_user(db: Session) -> Callable[..., User]:
         return user
 
     return _make_user
+
+
+TEST_PASSWORD = "gizli-sifre-123"
+
+
+@pytest.fixture
+def register(client: TestClient) -> Callable[..., dict]:
+    """API üzerinden kullanıcı kaydeder, giriş yapar ve Authorization başlığını döndürür."""
+    counter = 0
+
+    def _register(email: str | None = None, password: str = TEST_PASSWORD) -> dict[str, str]:
+        nonlocal counter
+        counter += 1
+        email = email or f"api{counter}@ornek.com"
+        response = client.post(
+            "/api/auth/register",
+            json={"email": email, "password": password, "display_name": f"Kullanıcı {counter}"},
+        )
+        assert response.status_code == 201, response.text
+        response = client.post("/api/auth/login", data={"username": email, "password": password})
+        assert response.status_code == 200, response.text
+        return {"Authorization": f"Bearer {response.json()['access_token']}"}
+
+    return _register
+
+
+@pytest.fixture
+def auth_headers(register: Callable[..., dict]) -> dict[str, str]:
+    """Giriş yapmış hazır bir kullanıcının Authorization başlığı."""
+    return register()
 
 
 @pytest.fixture

@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,7 +14,11 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     app_name: str = "Notion Klonu API"
-    secret_key: str = "dev-secret-degistir"
+    # HS256 için en az 32 karakter. Gerçek kullanımda .env dosyasında değiştirin.
+    secret_key: str = Field(
+        default="yerel-gelistirme-anahtari-uretimde-mutlaka-degistir",
+        min_length=32,
+    )
     database_url: str = "sqlite:///./notion.db"
     access_token_expire_minutes: int = 60 * 24
 
