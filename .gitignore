@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Ortam değişkenleri ve yerel veritabanı
+.env
+*.db
+*.sqlite3
+
+# Node / Vite
+node_modules/
+dist/
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+.DS_Store
