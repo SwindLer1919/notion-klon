@@ -1,21 +1,51 @@
-# Python
+# ---------- Python ----------
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
+build/
 .venv/
+venv/
+env/
 .pytest_cache/
 .ruff_cache/
-*.egg-info/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
 
-# Ortam değişkenleri ve yerel veritabanı
+# ---------- Ortam değişkenleri ----------
 .env
+.env.*
+!.env.example
+
+# ---------- Veritabanı ----------
 *.db
+*.db-journal
+*.sqlite
 *.sqlite3
 
-# Node / Vite
+# ---------- Node / Vite ----------
 node_modules/
 dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# Editör ve işletim sistemi
+# ---------- Loglar ----------
+logs/
+*.log
+
+# ---------- Claude Code yerel ayarları ----------
+.claude/settings.local.json
+.claude/launch.json
+
+# ---------- Editör ve işletim sistemi ----------
 .vscode/
 .idea/
+*.swp
 .DS_Store
+Thumbs.db
